@@ -1,0 +1,33 @@
+﻿@model IEnumerable<MVC2.Models.userList>
+@{
+    ViewBag.Title = "UserList";
+}
+
+<h2>UserList</h2>
+
+<div class="container">
+    <table class="table table-bordered">
+        <thead>
+            <tr> 
+                <th>UserName</th>
+                <th>UserType</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr> 
+                    <td>@user.userName</td>
+                    <td>@user.userType</td>
+                    <td>
+                        <a href="@Url.Action("Edit", "Administrator", new { id = user.userID })" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="@Url.Action("Details", "Administrator", new { id = user.userID })" class="btn btn-sm btn-info">Details</a>
+                        <a href="@Url.Action("Delete", "Administrator", new { id = user.userID })" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <a href="@Url.Action("Create", "Administrator")" class="btn btn-success">Create New User</a>
+</div>
